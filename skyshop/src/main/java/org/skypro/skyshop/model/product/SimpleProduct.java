@@ -5,7 +5,7 @@ import java.util.UUID;
 public class SimpleProduct extends Product {
     private double price;
 
-
+//
     @Override
     public double getPrice() {
         return price;

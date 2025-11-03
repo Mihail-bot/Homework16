@@ -7,8 +7,8 @@ import org.springframework.beans.factory.annotation.Value;
 // Немодифицируемый класс для отдельного товара в корзине
 //@Value
 public class BasketItem {
-    Product product;
-    int quantity;
+  private   Product product;
+  private   int quantity;
 
     public BasketItem(Product product, int quantity) {
     }

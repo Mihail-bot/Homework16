@@ -7,8 +7,8 @@ import java.util.List;
 // Немодифицируемый класс для полной корзины пользователя
 //@Value
 public class UserBasket {
-    List<BasketItem> items;
-    double total;
+  private   List<BasketItem> items;
+  private   double total;
 
     public UserBasket(List<BasketItem> items, double total) {
         this.items = items;

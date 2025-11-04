@@ -7,10 +7,8 @@ import org.skypro.skyshop.model.product.Product;
 import org.skypro.skyshop.model.product.SimpleProduct;
 import org.springframework.stereotype.Service;
 
-import java.util.Collection;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.UUID;
+import javax.persistence.Tuple;
+import java.util.*;
 
 @Service
 public class StorageService {
@@ -30,6 +28,11 @@ public class StorageService {
     public Map<UUID, Article> getArticleStorage() {
         return articleStorage;
     }
+
+    public Optional<Product> getProductById(UUID id) {
+        return Optional.ofNullable(productStorage.get(id));
+    }
+
 
     public void putTestData(){
 

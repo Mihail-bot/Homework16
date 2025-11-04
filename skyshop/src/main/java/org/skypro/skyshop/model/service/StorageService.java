@@ -30,8 +30,7 @@ public class StorageService {
     }
 
     public Optional<Product> getProductById(UUID id) {
-        Tuple availableProducts = null;
-        return Optional.ofNullable((Product) availableProducts.get(String.valueOf(id)));
+        return Optional.ofNullable(productStorage.get(id));
     }
 
 

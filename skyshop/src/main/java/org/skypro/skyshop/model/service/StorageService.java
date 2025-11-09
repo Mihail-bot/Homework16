@@ -1,6 +1,7 @@
 package org.skypro.skyshop.model.service;
 
 import org.skypro.skyshop.model.article.Article;
+import org.skypro.skyshop.model.exception.NoSuchProductException;
 import org.skypro.skyshop.model.product.DiscountProduct;
 import org.skypro.skyshop.model.product.FixPriceProduct;
 import org.skypro.skyshop.model.product.Product;
@@ -29,7 +30,11 @@ public class StorageService {
         return articleStorage;
     }
 
-    public Optional<Product> getProductById(UUID id) {
+    public Optional<Product> getProductById(UUID id) throws NoSuchProductException {
+        if (!productStorage.containsKey(id)) {
+            throw new NoSuchProductException("Продукт с таким ID (" + id + ") отсутствует");
+        }
+
         return Optional.ofNullable(productStorage.get(id));
     }
 

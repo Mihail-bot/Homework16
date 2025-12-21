@@ -1,16 +1,15 @@
 package org.skypro.skyshop.model.service;
 
 import org.skypro.skyshop.model.article.Article;
+import org.skypro.skyshop.model.exception.NoSuchProductException;
 import org.skypro.skyshop.model.product.DiscountProduct;
 import org.skypro.skyshop.model.product.FixPriceProduct;
 import org.skypro.skyshop.model.product.Product;
 import org.skypro.skyshop.model.product.SimpleProduct;
 import org.springframework.stereotype.Service;
 
-import java.util.Collection;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.UUID;
+import javax.persistence.Tuple;
+import java.util.*;
 
 @Service
 public class StorageService {
@@ -30,6 +29,15 @@ public class StorageService {
     public Map<UUID, Article> getArticleStorage() {
         return articleStorage;
     }
+
+    public Optional<Product> getProductById(UUID id) throws NoSuchProductException {
+        if (!productStorage.containsKey(id)) {
+            throw new NoSuchProductException("Продукт с таким ID (" + id + ") отсутствует");
+        }
+
+        return Optional.ofNullable(productStorage.get(id));
+    }
+
 
     public void putTestData(){
 
@@ -70,5 +78,9 @@ public class StorageService {
 
     public Collection<Article> getAllArticles() {
         return articleStorage.values();
+    }
+
+    public Object findById(String s) {
+        return null;
     }
 }

@@ -79,4 +79,8 @@ public class StorageService {
     public Collection<Article> getAllArticles() {
         return articleStorage.values();
     }
+
+    public Object findById(String s) {
+        return null;
+    }
 }

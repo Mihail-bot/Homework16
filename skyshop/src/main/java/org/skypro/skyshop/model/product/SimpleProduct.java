@@ -12,7 +12,7 @@ public class SimpleProduct extends Product {
 
     }
 
-    public SimpleProduct(UUID id, String name, int price) throws IllegalArgumentException {
+    public SimpleProduct(UUID id, String name, double price) throws IllegalArgumentException {
         super(id, name, price);
         if (price <= 0) {
             throw new IllegalArgumentException("Цена должна быть строго больше нуля.");

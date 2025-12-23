@@ -29,8 +29,9 @@ public class SearchResult {
         if(searchable != null){
             return new SearchResult(
                     searchable.getId(),
-                    searchable.getName(),
-                    searchable.getContentType()
+                    searchable.getContentType(),
+                    searchable.getName()
+
             );
         }
         throw new IllegalArgumentException("Searchable object cannot be null");
